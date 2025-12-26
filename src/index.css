@@ -1,0 +1,200 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #fdfdfd;
+}
+
+.container {
+  width: calc(100% - 20px);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.loading {
+  height: 200px;
+  display: grid;
+  place-items: center;
+}
+
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #111;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: loading 500ms ease-in-out infinite;
+}
+
+@keyframes loading {
+  to {
+    transform: rotate(360deg)
+  }
+  from {
+    transform: rotate(0deg)
+  }
+}
+
+.homepage header {
+  padding: 2em 0;
+}
+
+.homepage header h1 {
+  font-size: calc(1.5em + 0.5vw);
+  line-height: 1.2;
+}
+
+.homepage header p {
+  color: #555;
+  margin-top: 0.5em;
+}
+
+.homepage .categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-bottom: 1.5em;
+}
+
+.homepage .categories button {
+  font-size: 15px;
+  background-color: transparent;
+  color: #111;
+  border: 1px solid #888;
+  border-radius: 20px;
+  padding: 0.5em 1em;
+  cursor: pointer;
+}
+
+.homepage .categories > button.active,
+.homepage .categories > button:hover {
+  background-color: #111;
+  color: #fff;
+}
+
+.homepage .meals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25em;
+}
+
+.homepage .meals > div {
+  background: #fff;
+  padding: 1.25em;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px 2px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.homepage .meals > div img{
+  width: 80%;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+}
+
+.homepage .meals > div h2 {
+  margin-top: 0.5em;
+  font-size: 1em;
+  color: #111;
+  line-height: 1.15
+}
+
+@media (max-width: 480px) {
+  .homepage .meals {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 480px) and (max-width: 680px) {
+  .homepage .meals {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.meal-details {
+  padding: 2em 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2em;
+}
+
+.meal-details .image img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 1em;
+}
+
+.meal-details .details .pills {
+  display: flex;
+  gap: 0.8em;
+  padding: 1em 0;
+}
+
+.meal-details .details .pills > div {
+  font-size: 15px;
+  background-color: transparent;
+  color: #111;
+  border: 1px solid #888;
+  border-radius: 20px;
+  padding: 0.25em 0.8em;
+  cursor: pointer;
+}
+
+.meal-details .details .pills > div.watch-youtube-btn {
+  background: tomato;
+  border: none;
+  cursor: pointer;
+}
+
+.meal-details .details .pills > div.watch-youtube-btn a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.meal-details .details .tabs {
+  padding: 0.5em 0;
+}
+
+.meal-details .details .tabs .tab-headers {
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.meal-details .details .tabs .tab-headers > div {
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.meal-details .details .tabs .tab-headers > div[data-active="true"] {
+  background: #ddd;
+  border-radius: 5px;
+}
+
+.meal-details .details .tabs .tab-body {
+  padding: 1em;
+}
+
+.meal-details .details .tabs ul,
+.meal-details .details .tabs ol {
+  padding-left: 1.5em;
+}
+
+.meal-details .details .tabs ul li,
+.meal-details .details .tabs ol li {
+  margin: 4px 0;
+}
+
+@media (max-width: 680px) {
+  .meal-details {
+    display: block;
+  }
+}

@@ -1,9 +1,17 @@
-import './App.css'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import HomePage from './pages/home'
+import MealPage from './pages/meal'
+import './index.css'
 
 export default function App() {
   return (
-    <main>
-      React ⚛️ + Vite ⚡ + Replit
-    </main>
+    <div className="app">
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/meal/:mealId" element={<MealPage />} />
+        </Routes>
+      </BrowserRouter>
+    </div>
   )
 }
